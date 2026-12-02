@@ -50,11 +50,12 @@ namespace YooDaeun2693185{
             s.input(is);
             return is;}//input의 std::cin을 is로
 
-        void print(std::ostream& os = std::cout) const{
+        virtual void print(std::ostream& os = std::cout) const{
             os<<name<<" ("<<ID<<")"<<", ";
             os.width(3); os.fill('0');
             os<<score<<", "<<grade<<"\n";
         };
+
         friend std::ostream& operator<<(std::ostream& os, const Student& s){
             s.print(os);
             return os;
@@ -105,5 +106,7 @@ namespace YooDaeun2693185{
         friend int operator+(const Student& s1, const Student& s2){
             return s1.score + s2.score;
         }
+
+        virtual ~Student(){}
     };
 }

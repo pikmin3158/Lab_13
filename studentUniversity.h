@@ -1,3 +1,4 @@
+#pragma once
 #include "student.h"
 
 namespace YooDaeun2693185{
@@ -20,7 +21,7 @@ namespace YooDaeun2693185{
         }
         const std::string& getMajor() const {return major;}
         void setMajor(const std::string& m){major=m; testMajor();}
-         void print(std::ostream& os = std::cout) const{
+        void print(std::ostream& os = std::cout) const override{
             Student::print(os);
             os<<"Major: "<< major <<"\n";
         };
